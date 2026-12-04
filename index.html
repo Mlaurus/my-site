@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MARQTECH ONLINE SHOP | RazeMini Smart Gauge</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #00e5ff;
+      --accent-dark: #00b8d4;
+      --success: #2ea043;
+      --danger: #f85149;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin: 6px 0;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(46, 160, 67, 0.15);
+      color: #3fb950;
+      border: 1px solid rgba(46, 160, 67, 0.4);
+    }
+
+    .badge.out {
+      background: rgba(248, 81, 73, 0.15);
+      color: var(--danger);
+      border-color: rgba(248, 81, 73, 0.4);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      color: var(--accent);
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    .spec-item {
+      background: var(--bg);
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .spec-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #000;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: var(--accent-dark);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    #statusMsg {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      text-align: center;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 16px 0 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">MARQTECH ONLINE SHOP</div>
+      <h1>RazeMini Smart Gauge</h1>
+      <p class="subtitle">Plug-and-Play K-Line Digital ECU Dashboard for Scooters</p>
+      <div id="stockBadge" class="badge">● Pre-Order / In Stock</div>
+    </header>
+
+    <div class="card">
+      <h2>Live ECU Telemetry</h2>
+      <div class="specs-grid">
+        <div class="spec-item"><span>Display</span>280×240 16-bit TFT</div>
+        <div class="spec-item"><span>Protocol</span>Honda K-Line DLC</div>
+        <div class="spec-item"><span>Engine Data</span>RPM, TPS, ECT, Batt</div>
+        <div class="spec-item"><span>Tuning Data</span>AFR, Ign Adv, Inj PW</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Order / Pre-Order Form</h2>
+      <form id="orderForm">
+        <div class="form-group">
+          <label for="fullName">Full Name *</label>
+          <input type="text" id="fullName" name="fullName" placeholder="Juan Dela Cruz" required />
+        </div>
+
+        <div class="form-group">
+          <label for="contact">Mobile Number *</label>
+          <input type="tel" id="contact" name="contact" placeholder="09XX XXX XXXX" required />
+        </div>
+
+        <div class="form-group">
+          <label for="scooter">Scooter Model *</label>
+          <select id="scooter" name="scooter" required>
+            <option value="">-- Select Scooter --</option>
+            <option value="Honda Click v2/v3">Honda Click 125/150 (v2/v3)</option>
+            <option value="Honda Beat">Honda Beat</option>
+            <option value="Honda PCX">Honda PCX 150/160</option>
+            <option value="Honda Airblade">Honda Airblade 150/160</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="cable">DLC Cable Length *</label>
+          <select id="cable" name="cable" required>
+            <option value="Short DLC">Short DLC Cable (Underseat / Front ECU)</option>
+            <option value="Long DLC">Long DLC Cable (Handlebar / Rear ECU)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="address">Complete Shipping Address (J&T Express) *</label>
+          <textarea id="address" name="address" rows="3" placeholder="House/Block/Lot, Street, Barangay, City/Municipality, Province" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="receipt">Payment Receipt (GCash / Maya / Bank Transfer)</label>
+          <input type="file" id="receipt" name="receipt" accept="image/*" />
+        </div>
+
+        <button type="submit" id="submitBtn">Submit Order</button>
+        <div id="statusMsg"></div>
+      </form>
+    </div>
+
+    <footer>
+      &copy; 2026 MARQTECH ONLINE SHOP &bull; Shipped via J&T Express
+    </footer>
+  </div>
+
+  <script>
+    // Ilagay dito ang deployed Google Apps Script Web App URL mo kapag ikokonekta mo na sa Google Sheets
+    const APPS_SCRIPT_URL = "";
+
+    const form = document.getElementById("orderForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusMsg = document.getElementById("statusMsg");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+      statusMsg.style.display = "block";
+      statusMsg.style.color = "#8b949e";
+      statusMsg.textContent = "Processing your order...";
+
+      if (!APPS_SCRIPT_URL) {
+        setTimeout(() => {
+          statusMsg.style.color = "#3fb950";
+          statusMsg.textContent = "Order preview submitted! (Connect APPS_SCRIPT_URL to save to Google Sheets)";
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Submit Order";
+          form.reset();
+        }, 600);
+        return;
+      }
+
+      try {
+        const formData = new FormData(form);
+        const payload = Object.fromEntries(formData.entries());
+
+        const fileInput = document.getElementById("receipt");
+        if (fileInput.files.length > 0) {
+          const file = fileInput.files[0];
+          payload.receiptName = file.name;
+          payload.receiptMime = file.type;
+          payload.receiptBase64 = await toBase64(file);
+        }
+
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify(payload)
+        });
+
+        if (res.ok) {
+          statusMsg.style.color = "#3fb950";
+          statusMsg.textContent = "Salamat! Na-submit na ang order mo.";
+          form.reset();
+        } else {
+          throw new Error("Server error");
+        }
+      } catch (err) {
+        statusMsg.style.color = "#f85149";
+        statusMsg.textContent = "Nagka-error sa pag-submit. Pakisubukan ulit.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Order";
+      }
+    });
+
+    function toBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = () => resolve(reader.result.split(",")[1]);
+        reader.onerror = (error) => reject(error);
+      });
+    }
+  </script>
+</body>
+</html>
